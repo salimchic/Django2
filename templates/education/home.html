@@ -1,0 +1,126 @@
+<!-- templates/education/home.html -->
+{% extends 'base.html' %}
+
+{% block title %}Главная - Я и моя образовательная программа{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Приветствие -->
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+            <h1 class="display-4">
+                <i class="bi bi-mortarboard-fill me-3"></i>
+                Добро пожаловать!
+            </h1>
+            <p class="lead">
+                Система управления образовательными программами поможет вам 
+                отслеживать, анализировать и сравнивать различные учебные программы.
+            </p>
+            <hr class="my-4">
+            <p>
+                Добавляйте новые программы, просматривайте статистику и 
+                находите идеальную образовательную программу для себя.
+            </p>
+            <a class="btn btn-light btn-lg" href="{% url 'add_program' %}" role="button">
+                <i class="bi bi-plus-circle me-2"></i>
+                Добавить программу
+            </a>
+        </div>
+
+        <!-- Последние добавленные программы -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Последние добавленные программы
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_programs %}
+                    <div class="row">
+                        {% for program in recent_programs %}
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 card-hover">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ program.name }}</h6>
+                                        <p class="card-text text-muted small">
+                                            {{ program.university }}
+                                        </p>
+                                        <p class="card-text">
+                                            <span class="rating-stars">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= program.rating %}
+                                                        <i class="bi bi-star-fill"></i>
+                                                    {% else %}
+                                                        <i class="bi bi-star"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </span>
+                                            <small class="text-muted">{{ program.rating }}</small>
+                                        </p>
+                                        <a href="{% url 'program_detail' program.pk %}" 
+                                           class="btn btn-outline-primary btn-sm">
+                                            Подробнее
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Программы еще не добавлены.</p>
+                    <a href="{% url 'add_program' %}" class="btn btn-primary">
+                        Добавить первую программу
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Статистика -->
+        <div class="card stats-card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-graph-up me-2"></i>
+                    Общая статистика
+                </h5>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h3 class="mb-0">{{ total_programs }}</h3>
+                        <small>Программ</small>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="mb-0">{{ avg_rating }}</h3>
+                        <small>Средний рейтинг</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning-fill me-2"></i>
+                    Быстрые действия
+                </h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{% url 'add_program' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-plus-circle text-success me-2"></i>
+                    Добавить новую программу
+                </a>
+                <a href="{% url 'program_list' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-search text-primary me-2"></i>
+                    Найти программу
+                </a>
+                <a href="{% url 'statistics' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-bar-chart text-info me-2"></i>
+                    Посмотреть статистику
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

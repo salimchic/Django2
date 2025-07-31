@@ -1,0 +1,156 @@
+<!-- templates/education/add_program.html -->
+{% extends 'base.html' %}
+
+{% block title %}Добавить программу - Я и моя образовательная программа{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Добавить новую образовательную программу
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.name.id_for_label }}" class="form-label">
+                                {{ form.name.label }}
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.help_text %}
+                                <div class="form-text">{{ form.name.help_text }}</div>
+                            {% endif %}
+                            {% if form.name.errors %}
+                                <div class="text-danger">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.specialty.id_for_label }}" class="form-label">
+                                {{ form.specialty.label }}
+                            </label>
+                            {{ form.specialty }}
+                            {% if form.specialty.help_text %}
+                                <div class="form-text">{{ form.specialty.help_text }}</div>
+                            {% endif %}
+                            {% if form.specialty.errors %}
+                                <div class="text-danger">{{ form.specialty.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.university.id_for_label }}" class="form-label">
+                                {{ form.university.label }}
+                            </label>
+                            {{ form.university }}
+                            {% if form.university.help_text %}
+                                <div class="form-text">{{ form.university.help_text }}</div>
+                            {% endif %}
+                            {% if form.university.errors %}
+                                <div class="text-danger">{{ form.university.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.degree_level.id_for_label }}" class="form-label">
+                                {{ form.degree_level.label }}
+                            </label>
+                            {{ form.degree_level }}
+                            {% if form.degree_level.errors %}
+                                <div class="text-danger">{{ form.degree_level.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.study_type.id_for_label }}" class="form-label">
+                                {{ form.study_type.label }}
+                            </label>
+                            {{ form.study_type }}
+                            {% if form.study_type.errors %}
+                                <div class="text-danger">{{ form.study_type.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.duration_years.id_for_label }}" class="form-label">
+                                {{ form.duration_years.label }}
+                            </label>
+                            {{ form.duration_years }}
+                            {% if form.duration_years.help_text %}
+                                <div class="form-text">{{ form.duration_years.help_text }}</div>
+                            {% endif %}
+                            {% if form.duration_years.errors %}
+                                <div class="text-danger">{{ form.duration_years.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.rating.id_for_label }}" class="form-label">
+                                {{ form.rating.label }}
+                            </label>
+                            {{ form.rating }}
+                            {% if form.rating.help_text %}
+                                <div class="form-text">{{ form.rating.help_text }}</div>
+                            {% endif %}
+                            {% if form.rating.errors %}
+                                <div class="text-danger">{{ form.rating.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.credits.id_for_label }}" class="form-label">
+                                {{ form.credits.label }}
+                            </label>
+                            {{ form.credits }}
+                            {% if form.credits.help_text %}
+                                <div class="form-text">{{ form.credits.help_text }}</div>
+                            {% endif %}
+                            {% if form.credits.errors %}
+                                <div class="text-danger">{{ form.credits.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.cost_per_year.id_for_label }}" class="form-label">
+                                {{ form.cost_per_year.label }}
+                            </label>
+                            {{ form.cost_per_year }}
+                            {% if form.cost_per_year.help_text %}
+                                <div class="form-text">{{ form.cost_per_year.help_text }}</div>
+                            {% endif %}
+                            {% if form.cost_per_year.errors %}
+                                <div class="text-danger">{{ form.cost_per_year.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'program_list' %}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>
+                            Сохранить программу
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

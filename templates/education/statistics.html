@@ -1,0 +1,249 @@
+<!-- templates/education/statistics.html -->
+{% extends 'base.html' %}
+
+{% block title %}Статистика - Я и моя образовательная программа{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        <i class="bi bi-bar-chart-fill me-2"></i>
+        Статистика образовательных программ
+    </h2>
+</div>
+
+<!-- Общая статистика -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stats-card text-center">
+            <div class="card-body">
+                <i class="bi bi-list-ul display-4 mb-2"></i>
+                <h3>{{ total_stats.total_programs|default:0 }}</h3>
+                <p class="mb-0">Всего программ</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stats-card text-center">
+            <div class="card-body">
+                <i class="bi bi-star-fill display-4 mb-2"></i>
+                <h3>{{ total_stats.avg_rating|default:0|floatformat:1 }}</h3>
+                <p class="mb-0">Средний рейтинг</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stats-card text-center">
+            <div class="card-body">
+                <i class="bi bi-currency-dollar display-4 mb-2"></i>
+                <h3>{{ total_stats.avg_cost|default:0|floatformat:0 }}</h3>
+                <p class="mb-0">Средняя стоимость (₽)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stats-card text-center">
+            <div class="card-body">
+                <i class="bi bi-clock-fill display-4 mb-2"></i>
+                <h3>{{ total_stats.avg_duration|default:0|floatformat:1 }}</h3>
+                <p class="mb-0">Средняя длительность (лет)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Детальная статистика в таблицах -->
+<div class="row">
+    <!-- Статистика по уровням образования -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-mortarboard me-2"></i>
+                    Статистика по уровням образования
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if degree_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Уровень</th>
+                                    <th class="text-center">Количество</th>
+                                    <th class="text-center">Ср. рейтинг</th>
+                                    <th class="text-center">Ср. стоимость</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stat in degree_stats %}
+                                    <tr>
+                                        <td>
+                                            {% if stat.degree_level == 'bachelor' %}Бакалавриат
+                                            {% elif stat.degree_level == 'master' %}Магистратура
+                                            {% elif stat.degree_level == 'specialist' %}Специалитет
+                                            {% elif stat.degree_level == 'phd' %}Аспирантура
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary">{{ stat.count }}</span>
+                                        </td>
+                                        <td class="text-center">{{ stat.avg_rating|floatformat:1 }}</td>
+                                        <td class="text-center">{{ stat.avg_cost|floatformat:0 }} ₽</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Данные отсутствуют</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистика по формам обучения -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-bookmark me-2"></i>
+                    Статистика по формам обучения
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if study_type_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Форма обучения</th>
+                                    <th class="text-center">Количество</th>
+                                    <th class="text-center">Ср. рейтинг</th>
+                                    <th class="text-center">Ср. стоимость</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stat in study_type_stats %}
+                                    <tr>
+                                        <td>
+                                            {% if stat.study_type == 'full_time' %}Очное
+                                            {% elif stat.study_type == 'part_time' %}Заочное
+                                            {% elif stat.study_type == 'distance' %}Дистанционное
+                                            {% elif stat.study_type == 'evening' %}Вечернее
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-success">{{ stat.count }}</span>
+                                        </td>
+                                        <td class="text-center">{{ stat.avg_rating|floatformat:1 }}</td>
+                                        <td class="text-center">{{ stat.avg_cost|floatformat:0 }} ₽</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Данные отсутствуют</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Топ университетов -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-building me-2"></i>
+                    Топ университетов по количеству программ
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if university_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Университет</th>
+                                    <th class="text-center">Программ</th>
+                                    <th class="text-center">Ср. рейтинг</th>
+                                    <th class="text-center">Ср. стоимость</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stat in university_stats %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ stat.university }}</td>
+                                        <td class="text-center">
+                                            <span class="badge bg-info">{{ stat.count }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="rating-stars">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= stat.avg_rating %}
+                                                        <i class="bi bi-star-fill"></i>
+                                                    {% else %}
+                                                        <i class="bi bi-star"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </span>
+                                            {{ stat.avg_rating|floatformat:1 }}
+                                        </td>
+                                        <td class="text-center">{{ stat.avg_cost|floatformat:0 }} ₽</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Данные отсутствуют</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Дополнительная статистика -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up me-2"></i>
+                    Дополнительная информация
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Минимальная стоимость</h6>
+                        <h4 class="text-success">{{ total_stats.min_cost|default:0|floatformat:0 }} ₽</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Максимальная стоимость</h6>
+                        <h4 class="text-danger">{{ total_stats.max_cost|default:0|floatformat:0 }} ₽</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Общее количество кредитов</h6>
+                        <h4 class="text-info">{{ total_stats.total_credits|default:0 }}</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Средние кредиты на программу</h6>
+                        <h4 class="text-primary">
+                            {% if total_stats.total_programs > 0 %}
+                                {% widthratio total_stats.total_credits total_stats.total_programs 1 %}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
